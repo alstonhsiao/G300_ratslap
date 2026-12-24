@@ -1,3 +1,7 @@
+/* vim:set ts=4 sw=4 tw=80 et cindent ai si cino=(0,ml,\:0:
+ * ( settings from: http://datapax.com.au/code_conventions/ )
+ */
+
 #ifndef HID_COMPAT_H
 #define HID_COMPAT_H
 

@@ -33,17 +33,24 @@ The mouse uses HID Set Report control messages (`bmRequestType 0x21`,
 | 0      | Button set ID    | `F3` / `F4` / `F5`                                          |
 | 1      | LED colour       | `00` black, `01` red, `02` green, `03` yellow, `04` blue, `05` magenta, `06` cyan, `07` white |
 | 2      | Report rate      | `00`=1000Hz, `01`=125Hz, `02`=250Hz, `03`=500Hz             |
-| 3–6    | DPI positions 1–4| High nibble: `8`=default, `0`=not default. Low nibble: DPI step (1–10 mapping 250–2500 dpi) |
-| 7      | Shift DPI point  | `40`=none, `01`–`0a`=250–2500 dpi                           |
-| 8–9    | Button 1 (Left)  | 3 bytes: misc code + modifier bitmap + key code             |
-| 10–11  | Button 2 (Right) | same layout                                                  |
-| 12–13  | Button 3 (Mid)   | same layout                                                  |
-| 14–15  | Button 4 (G4)    | same layout                                                  |
-| 16–17  | Button 5 (G5)    | same layout                                                  |
-| 18–20  | G6               | same layout                                                  |
-| 21–23  | G7               | same layout                                                  |
-| 24–26  | G8               | same layout                                                  |
-| 27–29  | G9               | same layout                                                  |
+| 3–6    | DPI positions 1–4| High nibble: `8`=default, `0`=not default. Low nibble: DPI step (see note below) |
+| 7      | Shift DPI point  | `40`=none, otherwise DPI step (see note below)              |
+| 8–10   | Button 1 (Left)  | 3 bytes: misc code + modifier bitmap + key code             |
+| 11–13  | Button 2 (Right) | same layout                                                  |
+| 14–16  | Button 3 (Mid)   | same layout                                                  |
+| 17–19  | Button 4 (G4)    | same layout                                                  |
+| 20–22  | Button 5 (G5)    | same layout                                                  |
+| 23–25  | G6               | same layout                                                  |
+| 26–28  | G7               | same layout                                                  |
+| 29–31  | G8               | same layout                                                  |
+| 32–34  | G9               | same layout                                                  |
+
+Button offsets match `offsets_buttons` in `src/main.c`.
+
+DPI step: value × 250 dpi. The captures only list `01`–`0a` (250–2500 dpi).
+`src/main.c` also accepts up to 4000 dpi, encoded as `01`–`0f` (250–3750) and
+`0` (4000). `NEED_REVIEW`: whether the hardware honours steps above 2500 dpi
+has not been verified.
 
 ### Button Assignment Byte Layout (per button, 3 bytes)
 

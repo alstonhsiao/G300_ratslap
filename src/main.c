@@ -52,7 +52,8 @@
 #define libusb_strerror libusb_error_name
 #endif
 
-// USB delay tunables (microseconds). Override via -D in make.options.conf.
+// USB delay tunables (microseconds). Override in make.options.conf, eg.
+//   OPTIONS += USB_DELAY_MODE_SAVE=100000   (the Makefile adds the -D)
 #ifndef USB_DELAY_MODE_SAVE
 #define USB_DELAY_MODE_SAVE     500000  /* mode_save write settle (OPT-001) */
 #endif
@@ -67,7 +68,8 @@
 #endif
 
 // Read-back verification after mode_save (OPT-002).
-// Default: enabled. Disable via -DNO_VERIFY_SAVE in make.options.conf,
+// Default: enabled. Disable via OPTIONS += VERIFY_SAVE_DEFAULT=0 in
+// make.options.conf,
 // or toggle at runtime with --verify / --no-verify.
 #ifndef VERIFY_SAVE_DEFAULT
 #define VERIFY_SAVE_DEFAULT 1

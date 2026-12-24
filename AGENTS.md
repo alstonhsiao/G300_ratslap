@@ -28,9 +28,12 @@ This repo (`alstonhsiao/G300_ratslap`) is a fork of upstream `krayon/ratslap`
 1. **不可編輯自動生成的檔案**（`src/git.h`、`src/log.h`、`manpage.1`、
    `make.options.conf`）。改它們對應的 `templates/` 下的 `.TEMPLATE` 或
    `.DEFAULT` 檔。
+   - 唯一例外：在本機調校 USB 延遲或讀回驗證時，可直接編輯
+     `make.options.conf`（不進版控）；要改所有人的預設值仍改 `.DEFAULT`。
 2. **新程式碼必須在 `-Wall -Werror` 下乾淨編譯。** 這是唯一的 gate；
    沒有測試套件。
 3. **commit 前跑 `make clean && make`** 確認建置通過。
+   建置不會執行 `git pull`；要更新時另外執行 `make gitup`。
 4. **不可重新映射滾輪**（button 4/5）——硬體限制，非軟體可繞過。
 5. **保留每個源碼檔的 vim modeline**（`ts=4 sw=4 tw=80 cindent`）。
 6. **不自動 commit、不自動 push。** 完成後只輸出變更摘要。
@@ -85,7 +88,8 @@ Sync with upstream via `git fetch upstream` and merge/rebase onto `main`.
   確保 `-Wall -Werror` 乾淨。
 - **支援新滑鼠：** VID/PID 與 USB protocol 都寫死在 `src/main.c`，新裝置需
   自行處理 protocol。
-- **調校 USB 延遲：** 透過 `make.options.conf` 的 `-DUSB_DELAY_*` 巨集調整。
+- **調校 USB 延遲：** 透過 `make.options.conf` 的 `USB_DELAY_*` 巨集調整
+  （不要自己加 `-D`）。
   詳見 [`docs/build-conventions.md`](docs/build-conventions.md)。
 - **commit 前：** `make clean && make`。無測試套件；`-Werror` 通過即為 gate。
 

@@ -6,7 +6,8 @@ Pulled from the Hub to keep the entry point lean.
 ## Build Commands
 
 ```bash
-make            # builds the `ratslap` binary (runs gitup, generates git.h, log.h, manpage.1)
+make            # builds the `ratslap` binary (generates git.h, log.h, manpage.1)
+make gitup      # `git pull`; standalone, never run as part of a build
 make clean      # remove build artefacts
 make distclean  # clean + remove binaries and archives
 make dist       # build a signed distribution tarball
@@ -15,7 +16,10 @@ make dist       # build a signed distribution tarball
 ## Auto-Generated Files
 
 The build auto-generates several files from templates. **Do not edit the
-generated files directly** — edit the `.TEMPLATE` sources instead.
+generated files directly** — edit the `.TEMPLATE` sources instead. The only
+exception is `make.options.conf`, which may be edited locally to tune USB
+delays or read-back verification (it is not version controlled). To change the
+defaults for everyone, edit `templates/make.options.conf.DEFAULT`.
 
 | Generated              | Template                                    | Purpose                                    |
 |------------------------|---------------------------------------------|--------------------------------------------|
@@ -32,8 +36,8 @@ Build options (debug flags) live in `make.options.conf` (root), copied from
 
 The following compile-time macros control USB settle delays (in
 microseconds). All have safe defaults matching the original hard-coded
-values. Override them in `make.options.conf` via `-D` flags to tune for
-your hardware.
+values. Override them in `make.options.conf` via `OPTIONS` to tune for your
+hardware. Do not write `-D` yourself: the Makefile adds it to every entry.
 
 | Macro                      | Default   | Controls                              |
 |----------------------------|-----------|---------------------------------------|
@@ -45,8 +49,12 @@ your hardware.
 Example `make.options.conf` entry:
 
 ```
-OPTIONS += -DUSB_DELAY_MODE_SAVE=100000
+OPTIONS += USB_DELAY_MODE_SAVE=100000
 ```
+
+Run `make clean && make` afterwards: object files are not rebuilt when only
+`make.options.conf` changes. `make clean` keeps a modified `make.options.conf`,
+but the next `make` overwrites it if the `.DEFAULT` template is newer.
 
 ### Read-Back Verification
 
@@ -55,8 +63,8 @@ verify the write succeeded. This can be controlled at runtime and compile
 time:
 
 - **Runtime:** `--verify` (default) / `--no-verify` CLI flag.
-- **Compile time:** `-DNO_VERIFY_SAVE` in `make.options.conf` to disable
-  by default. `-DVERIFY_SAVE_DEFAULT=0` for the same effect.
+- **Compile time:** `OPTIONS += VERIFY_SAVE_DEFAULT=0` in `make.options.conf`
+  to disable by default.
 
 ## Compile Flags
 

@@ -1,5 +1,9 @@
 # Workflow #
 
+> This is the upstream maintainer's workflow. This fork only has the `origin` and
+> `upstream` remotes; the `github` and `gitlab` remotes used below are not
+> configured here.
+
 1. main (branch) is always current;
 1. develop branch is always the "root" of new activity.
 
@@ -101,7 +105,7 @@ git push --tags github develop:develop
 git branch -d rl.1.2.3
 git checkout main
 git merge --ff-only 1.2.3
-git push origin master:master
+git push origin main:main
 make distclean
 make ratslap-1.2.3.tar.gz.asc
 rename tar tar.x86_64 ratslap*tar.gz*
@@ -110,7 +114,7 @@ rename tar tar.x86_64 ratslap*tar.gz*
 ### Release on GitHub ###
 
 ```bash
-git push github master:master
+git push github main:main
 ```
 
 Edit releases page:
@@ -121,7 +125,7 @@ Edit releases page:
 ### Release on GitLab ###
 
 ```bash
-git push gitlab master:master
+git push gitlab main:main
 ```
 
 Edit releases page:

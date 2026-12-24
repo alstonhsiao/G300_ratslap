@@ -161,13 +161,17 @@ err:
 done:
 	@echo "BUILD COMPLETE: $(APPNAME) ($(BINNAME)) v$(APPVER)"
 
-# git update
+# git update (standalone; deliberately NOT a prerequisite of any build target)
 .PHONY: gitup
 gitup:
 	@echo "$(APPNAME)"
 	@# Ensure up to date
 	@echo "Pulling from origin..."
-	@git pull || true
+	@git pull
+
+# Prerequisite that forces a file target to be regenerated on every build
+.PHONY: FORCE
+FORCE:
 
 # Sign
 .PHONY: sign
@@ -240,12 +244,12 @@ distclean: clean
 
 
 
-Changelog: gitup
+Changelog: FORCE
 	@# Generate Changelog
 	@echo "Generating Changelog..."
 	@git log --color=never --pretty=tformat:"%ai %an <%aE>%n%w(76,4,4)%h %s%n%+b" >Changelog
 
-git.h: gitup templates/git.h.TEMPLATE
+git.h: templates/git.h.TEMPLATE
 	@# Generating GIT header
 	@echo "Generating git header file..."
 	@cat templates/git.h.TEMPLATE >src/git.h
@@ -291,7 +295,7 @@ $(OPTIONS_FILE): templates/$(OPTIONS_FILE).DEFAULT
 	@rm "$@" 2>/dev/null || true
 	gpg -o $@ --local-user $(GPG_KEY) --armor --detach-sign $<
 
-$(BINNAME): gitup git.h log.h $(OBJS)
+$(BINNAME): git.h log.h $(OBJS)
 	@echo "Linking $(BINNAME)..."
 	
 	$(LINK) "$(BINNAME)" $(CFLAGS) $(LIBDIR) $(OBJS) $(LIBS)

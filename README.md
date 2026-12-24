@@ -46,7 +46,7 @@ please see [CONTRIBUTING](CONTRIBUTING.md) .
 ----
 ## Building from Source ##
 
-*RatSlap* is a Linux-only C program. It requires `libusb-1.0` (development
+*RatSlap* is a C program for Linux and macOS. It requires `libusb-1.0` (development
 headers) and `gcc`.
 
 ```console
@@ -60,7 +60,7 @@ $ make dist       # build a signed distribution tarball
 
 | Path          | Contents                                                       |
 |---------------|----------------------------------------------------------------|
-| `src/`        | C source files (`main.c`, `log.c`, `app.h`, `lang.h`)         |
+| `src/`        | C source files (`main.c`, `log.c`, `app.h`, `lang.h`, `hid_compat.h`) |
 | `templates/`  | Build templates (`.TEMPLATE`, `.DEFAULT`, HTML/CSS for docs)   |
 | `docs/`       | Developer documentation, USB protocol reference, dev workflow  |
 | `Makefile`    | Build system (GNU Make)                                        |
@@ -87,7 +87,7 @@ Example:
 
 ```console
 $ # In make.options.conf:
-$ OPTIONS += -DUSB_DELAY_MODE_SAVE=100000
+$ OPTIONS += USB_DELAY_MODE_SAVE=100000
 ```
 
 **Runtime verification toggle:**
